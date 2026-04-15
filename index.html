@@ -3,28 +3,25 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta name="google" content="notranslate"> <title>열람실 예약 시스템</title>
-<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600&display=swap" rel="stylesheet"/>
+<meta name="google" content="notranslate">
+<title>열람실 예약 시스템</title>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
   :root {
-    /* 세련된 파스텔톤 팔레트로 변경 */
-    --bg: #f8f9fa;
+    /* 좀 더 생기 있고 선명한 파스텔 팔레트 */
+    --bg: #fdfdfd;
     --surface: #ffffff;
-    --surface2: #f1f3f5;
-    --border: #e9ecef;
-    --border2: #dee2e6;
-    --text: #212529;
-    --text2: #495057;
-    --text3: #adb5bd;
-    --accent: #748ffc; /* 부드러운 블루 */
-    --accent-bg: #edf2ff;
-    --danger: #ff8787; /* 부드러운 레드 */
-    --danger-bg: #fff5f5;
-    --success: #63e6be; /* 부드러운 그린 */
-    --success-bg: #e6fcf5;
+    --surface2: #f8f9fa;
+    --border: #eceef0;
+    --border2: #e2e4e7;
+    --text: #2d3436;
+    --text2: #636e72;
+    --text3: #b2bec3;
+    --accent: #6c5ce7; /* 메인 포인트 컬러 (퍼플 블루) */
+    --accent-bg: #efedff;
     --radius: 12px;
-    --radius-lg: 16px;
-    --shadow: 0 4px 12px rgba(0,0,0,0.03), 0 0 0 1px rgba(0,0,0,0.02);
+    --radius-lg: 18px;
+    --shadow: 0 6px 15px rgba(0,0,0,0.04), 0 0 0 1px rgba(0,0,0,0.01);
   }
   
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,9 +36,9 @@
   /* ── Header ── */
   .app-header {
     background: var(--surface);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 2px solid var(--border);
     padding: 0 1.5rem;
-    height: 64px;
+    height: 68px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -50,344 +47,47 @@
     z-index: 50;
   }
   .app-title {
-    font-size: 18px;
-    font-weight: 700;
+    font-size: 19px;
+    font-weight: 800;
     display: flex;
     align-items: center;
     gap: 10px;
-    color: var(--text);
+    color: var(--accent);
   }
   .app-title-icon {
-    width: 32px; height: 32px;
+    width: 34px; height: 34px;
     background: var(--accent);
-    border-radius: 9px;
+    border-radius: 10px;
     display: flex; align-items: center; justify-content: center;
-    color: white; font-size: 16px;
+    color: white; font-size: 18px;
+    box-shadow: 0 4px 10px rgba(108, 92, 231, 0.3);
   }
   
-  /* ── Navigation ── */
   .week-nav { display: flex; align-items: center; gap: 12px; }
   .nav-btn {
     background: var(--surface);
     border: 1px solid var(--border2);
-    border-radius: 10px;
-    width: 36px; height: 36px;
+    border-radius: 12px;
+    width: 38px; height: 38px;
     cursor: pointer;
     color: var(--text2);
     display: flex; align-items: center; justify-content: center;
-    transition: all 0.2s;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
-  .nav-btn:hover { background: var(--surface2); border-color: var(--text3); }
-  .week-label { font-size: 14px; font-weight: 600; color: var(--text); min-width: 120px; text-align: center; }
+  .nav-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+  .week-label { font-size: 15px; font-weight: 700; min-width: 130px; text-align: center; color: var(--text); }
   .today-btn {
     background: var(--surface);
     border: 1px solid var(--border2);
-    border-radius: 10px;
-    padding: 6px 14px;
+    border-radius: 12px;
+    padding: 7px 16px;
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
     color: var(--text2);
+    transition: all 0.2s;
   }
+  .today-btn:hover { background: var(--surface2); color: var(--accent); border-color: var(--accent); }
 
   /* ── Main ── */
-  .main { padding: 1.5rem 1rem; max-width: 1000px; margin: 0 auto; }
-
-  /* ── Calendar Table ── */
-  .cal-wrap { overflow-x: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow); background: var(--surface); }
-  .cal { width: 100%; border-collapse: collapse; min-width: 700px; }
-  .cal th {
-    padding: 14px; font-size: 13px; font-weight: 600;
-    color: var(--text2); background: var(--surface2);
-    border-bottom: 1px solid var(--border);
-  }
-  .cal th.today-col { background: var(--accent-bg); color: var(--accent); }
-  .cal td { padding: 10px; border-bottom: 1px solid var(--border); border-left: 1px solid var(--border); vertical-align: top; }
-  .cal td:first-child { border-left: none; }
-  .period-cell {
-    background: var(--surface2); text-align: center;
-    vertical-align: middle !important; font-size: 12px;
-    font-weight: 600; color: var(--text3); width: 60px;
-  }
-
-  /* ── Booking Cards (파스텔톤) ── */
-  .cell-inner { min-height: 60px; display: flex; flex-direction: column; gap: 6px; }
-  .add-btn {
-    width: 100%; padding: 8px; font-size: 12px;
-    color: var(--text3); border: 2px dashed var(--border);
-    border-radius: 10px; background: transparent;
-    cursor: pointer; transition: all 0.2s;
-  }
-  .add-btn:hover { background: #f8f9fa; border-color: var(--accent); color: var(--accent); }
-  
-  .booking-card {
-    border-radius: 10px; padding: 8px 10px; font-size: 12px;
-    cursor: pointer; transition: transform 0.2s;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-  }
-  .booking-card:hover { transform: translateY(-2px); filter: brightness(0.97); }
-  .booking-teacher { font-weight: 600; margin-bottom: 2px; }
-  .booking-sub { font-size: 11px; opacity: 0.8; }
-
-  /* 세련된 파스텔 컬러셋 */
-  .c0 { background: #dbeafe; color: #1e40af; } /* 연블루 */
-  .c1 { background: #dcfce7; color: #166534; } /* 연그린 */
-  .c2 { background: #fef9c3; color: #854d0e; } /* 연옐로우 */
-  .c3 { background: #f3e8ff; color: #6b21a8; } /* 연퍼플 */
-  .c4 { background: #ffe4e6; color: #9f1239; } /* 연핑크 */
-  .c5 { background: #e0f2fe; color: #075985; } /* 연스카이 */
-
-  .full-tag {
-    font-size: 10px; font-weight: 600; background: #fff;
-    color: var(--text3); border: 1px solid var(--border);
-    border-radius: 6px; padding: 2px 6px; margin-top: 4px; display: inline-block;
-  }
-
-  /* ── Modal & Toast ── */
-  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.3); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 100; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
-  .modal-bg.open { opacity: 1; pointer-events: all; }
-  .modal { background: var(--surface); border-radius: 20px; padding: 2rem; width: 360px; transform: scale(0.9); transition: transform 0.3s; }
-  .modal-bg.open .modal { transform: scale(1); }
-  .field input { width: 100%; padding: 12px; border: 1px solid var(--border2); border-radius: 12px; margin-top: 6px; }
-  .btn { padding: 12px; border-radius: 12px; cursor: pointer; font-weight: 600; border: none; font-size: 14px; }
-  .btn-primary { background: var(--accent); color: white; width: 100%; }
-  .toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 12px 24px; border-radius: 30px; font-size: 14px; z-index: 200; opacity: 0; transition: all 0.3s; }
-  .toast.show { opacity: 1; bottom: 3rem; }
-  
-  /* Setup Box */
-  .setup-box { background: #fff; border-radius: 20px; padding: 2rem; max-width: 500px; margin: 4rem auto; text-align: center; }
-</style>
-</head>
-<body>
-
-<header class="app-header">
-  <div class="app-title">
-    <div class="app-title-icon">📅</div>
-    열람실 예약 시스템
-  </div>
-  <div class="week-nav">
-    <button class="today-btn" id="todayBtn">오늘</button>
-    <button class="nav-btn" id="prevWeek">◀</button>
-    <span class="week-label" id="weekLabel"></span>
-    <button class="nav-btn" id="nextWeek">▶</button>
-  </div>
-</header>
-
-<main class="main">
-  <div id="setupArea" style="display:none;">
-    <div class="setup-box">
-      <h2 style="margin-bottom:1rem;">🚀 시스템 설정</h2>
-      <p style="color:var(--text2); font-size:14px; margin-bottom:1.5rem;">데이터베이스 URL을 입력하여 시작하세요.</p>
-      <input type="url" id="dbUrlInput" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--border2); margin-bottom:1rem;" placeholder="https://your-firebase-url.com"/>
-      <button class="btn btn-primary" id="saveDbUrl">설정 저장</button>
-    </div>
-  </div>
-
-  <div id="calArea" style="display:none;">
-    <div class="cal-wrap">
-      <table class="cal">
-        <thead id="calHead"></thead>
-        <tbody id="calBody"></tbody>
-      </table>
-    </div>
-  </div>
-  <div id="loadingArea" style="text-align:center; padding:50px; color:var(--text3);">준비 중...</div>
-</main>
-
-<div class="modal-bg" id="modalBg">
-  <div class="modal">
-    <h3 id="modalTitle" style="margin-bottom:5px;">예약 신청</h3>
-    <p id="modalSub" style="font-size:13px; color:var(--text3); margin-bottom:20px;"></p>
-    <div style="margin-bottom:15px;"><label style="font-size:12px; font-weight:600;">교사명</label><input id="fTeacher" placeholder="성함을 입력하세요"/></div>
-    <div style="margin-bottom:15px;"><label style="font-size:12px; font-weight:600;">과목명</label><input id="fSubject" placeholder="과목을 입력하세요"/></div>
-    <div style="margin-bottom:20px;"><label style="font-size:12px; font-weight:600;">학생 인원</label><input id="fCount" type="number" placeholder="20"/></div>
-    <div id="modalActions" style="display:flex; gap:10px;"></div>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
-<script>
-/* 스크립트 부분은 기존 로직을 유지하되 UI 연결만 유지합니다 */
-const PERIODS = 7;
-const DAYS = ['월','화','수','목','금'];
-const COLOR_CLASSES = ['c0','c1','c2','c3','c4','c5'];
-
-let weekOffset = 0;
-let allBookings = {};
-let colorMap = {};
-let colorIdx = 0;
-let currentKey = null;
-let editInfo = null;
-let DB_URL = localStorage.getItem('firebaseDbUrl') || '';
-
-function getMonday(offset) {
-  const d = new Date();
-  const day = d.getDay();
-  const diff = d.getDate() - (day === 0 ? 6 : day - 1);
-  const mon = new Date(d);
-  mon.setDate(diff + offset * 7);
-  mon.setHours(0,0,0,0);
-  return mon;
-}
-function fmt(d) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
-function getWeekDates(offset) {
-  const mon = getMonday(offset);
-  return Array.from({length:5}, (_,i) => { const d = new Date(mon); d.setDate(mon.getDate()+i); return d; });
-}
-function isToday(d) { return fmt(d) === fmt(new Date()); }
-
-async function fbGet(path) { const r = await fetch(`${DB_URL}/${path}.json`); return r.json(); }
-async function fbSet(path, data) { await fetch(`${DB_URL}/${path}.json`, { method: 'PUT', body: JSON.stringify(data) }); }
-async function fbPush(path, data) { const r = await fetch(`${DB_URL}/${path}.json`, { method: 'POST', body: JSON.stringify(data) }); return (await r.json()).name; }
-async function fbDelete(path) { await fetch(`${DB_URL}/${path}.json`, { method: 'DELETE' }); }
-
-async function loadWeekData() {
-  const dates = getWeekDates(weekOffset);
-  allBookings = {};
-  for (const d of dates) {
-    const key = fmt(d);
-    const data = await fbGet(`bookings/${key}`);
-    if (data) allBookings[key] = data;
-  }
-}
-
-function getColor(teacher) {
-  if (!colorMap[teacher]) { colorMap[teacher] = COLOR_CLASSES[colorIdx % 6]; colorIdx++; }
-  return colorMap[teacher];
-}
-
-function renderCalendar() {
-  const dates = getWeekDates(weekOffset);
-  const mon = dates[0], fri = dates[4];
-  document.getElementById('weekLabel').textContent = `${mon.getMonth()+1}/${mon.getDate()} – ${fri.getMonth()+1}/${fri.getDate()}`;
-
-  const head = document.getElementById('calHead');
-  const body = document.getElementById('calBody');
-  head.innerHTML = ''; body.innerHTML = '';
-
-  const htr = document.createElement('tr');
-  htr.innerHTML = '<th style="width:60px;"></th>';
-  dates.forEach(d => {
-    const today = isToday(d);
-    htr.innerHTML += `<th class="${today ? 'today-col' : ''}">${DAYS[dates.indexOf(d)]}<br><span style="font-size:11px; font-weight:400;">${d.getMonth()+1}/${d.getDate()}</span></th>`;
-  });
-  head.appendChild(htr);
-
-  for (let p = 1; p <= PERIODS; p++) {
-    const row = document.createElement('tr');
-    const pc = document.createElement('td');
-    pc.className = 'period-cell'; pc.textContent = `${p}교시`;
-    row.appendChild(pc);
-
-    dates.forEach(d => {
-      const dateKey = fmt(d);
-      const bookings = (allBookings[dateKey] && allBookings[dateKey][`p${p}`]) || {};
-      const bookingArr = Object.entries(bookings);
-      const td = document.createElement('td');
-      if (isToday(d)) td.style.background = "#fcfdff";
-
-      const inner = document.createElement('div');
-      inner.className = 'cell-inner';
-
-      if (bookingArr.length > 0) {
-        bookingArr.forEach(([id, b]) => {
-          const card = document.createElement('div');
-          card.className = `booking-card ${getColor(b.teacher)}`;
-          card.innerHTML = `<div class="booking-teacher">${b.teacher}</div><div class="booking-sub">${b.subject} · ${b.count}명</div>`;
-          card.onclick = () => openEdit(dateKey, p, id, b);
-          inner.appendChild(card);
-        });
-        const tag = document.createElement('span');
-        tag.className = 'full-tag'; tag.textContent = '예약 마감';
-        inner.appendChild(tag);
-      } else {
-        const btn = document.createElement('button');
-        btn.className = 'add-btn'; btn.textContent = '+ 예약';
-        btn.onclick = () => openAdd(dateKey, p, d);
-        inner.appendChild(btn);
-      }
-      td.appendChild(inner);
-      row.appendChild(td);
-    });
-    body.appendChild(row);
-  }
-}
-
-function openAdd(dateKey, period) {
-  editInfo = null; currentKey = { dateKey, period };
-  document.getElementById('modalTitle').textContent = '새 예약';
-  document.getElementById('modalSub').textContent = `${dateKey} / ${period}교시`;
-  document.getElementById('fTeacher').value = ''; document.getElementById('fSubject').value = ''; document.getElementById('fCount').value = '';
-  const actions = document.getElementById('modalActions');
-  actions.innerHTML = '<button class="btn btn-primary" onclick="doSave()">신청하기</button><button class="btn" style="background:#eee" onclick="closeModal()">취소</button>';
-  openModal();
-}
-
-function openEdit(dateKey, period, id, b) {
-  editInfo = { dateKey, period, id }; currentKey = { dateKey, period };
-  document.getElementById('modalTitle').textContent = '예약 수정';
-  document.getElementById('modalSub').textContent = `${dateKey} / ${period}교시`;
-  document.getElementById('fTeacher').value = b.teacher; document.getElementById('fSubject').value = b.subject; document.getElementById('fCount').value = b.count;
-  const actions = document.getElementById('modalActions');
-  actions.innerHTML = '<button class="btn btn-primary" onclick="doSave()">수정</button><button class="btn" style="background:#fff5f5; color:#ff8787" onclick="doDelete()">삭제</button><button class="btn" style="background:#eee" onclick="closeModal()">취소</button>';
-  openModal();
-}
-
-function openModal() { document.getElementById('modalBg').classList.add('open'); }
-function closeModal() { document.getElementById('modalBg').classList.remove('remove'); document.getElementById('modalBg').classList.remove('open'); }
-
-async function doSave() {
-  const teacher = document.getElementById('fTeacher').value.trim();
-  const subject = document.getElementById('fSubject').value.trim();
-  const count = document.getElementById('fCount').value;
-  if(!teacher || !subject || !count) { showToast('모든 정보를 입력하세요.'); return; }
-  
-  const { dateKey, period } = currentKey;
-  const path = `bookings/${dateKey}/p${period}`;
-  if(editInfo) await fbSet(`${path}/${editInfo.id}`, { teacher, subject, count });
-  else await fbPush(path, { teacher, subject, count });
-  
-  showToast('저장되었습니다.'); closeModal(); await init();
-}
-
-async function doDelete() {
-  if(!confirm('삭제하시겠습니까?')) return;
-  await fbDelete(`bookings/${editInfo.dateKey}/p${editInfo.period}/${editInfo.id}`);
-  showToast('삭제되었습니다.'); closeModal(); await init();
-}
-
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2000);
-}
-
-document.getElementById('saveDbUrl').onclick = () => {
-  const url = document.getElementById('dbUrlInput').value.trim().replace(/\/$/, '');
-  if(!url.startsWith('https://')) return;
-  localStorage.setItem('firebaseDbUrl', url); DB_URL = url;
-  document.getElementById('setupArea').style.display = 'none'; init();
-};
-
-async function init() {
-  if(!DB_URL) { 
-    document.getElementById('loadingArea').style.display = 'none';
-    document.getElementById('setupArea').style.display = 'block';
-    return;
-  }
-  document.getElementById('loadingArea').style.display = 'block';
-  await loadWeekData();
-  document.getElementById('loadingArea').style.display = 'none';
-  document.getElementById('calArea').style.display = 'block';
-  renderCalendar();
-}
-
-document.getElementById('prevWeek').onclick = () => { weekOffset--; init(); };
-document.getElementById('nextWeek').onclick = () => { weekOffset++; init(); };
-document.getElementById('todayBtn').onclick = () => { weekOffset = 0; init(); };
-
-init();
-</script>
-</body>
-</html>
+  .main { padding: 2rem 1rem; max-width: 11
